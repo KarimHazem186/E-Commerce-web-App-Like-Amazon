@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState, useCallback } from 'react'
 import './Cart.css'
 import { Divider } from '@mui/material'
 import CircularProgress from '@mui/material/CircularProgress';
@@ -13,10 +13,10 @@ const Cart = () => {
 
     const history = useNavigate("")
 
-    const {account,setAccount} = useContext(LoginContext)
+    const {setAccount} = useContext(LoginContext)
 
     console.log(details)
-    const getDetails = async () => {
+    const getDetails = useCallback(async () => {
         try {
             const res = await fetch(`/getproductsone/${id}`, {
                 method: 'GET',
@@ -40,7 +40,7 @@ const Cart = () => {
         } finally {
             // setLoading(false);
         }
-    };
+    }, [id]);
 
     useEffect(() => {
         // setTimeout(()=>{
@@ -48,7 +48,7 @@ const Cart = () => {
         // },1000)
         // getDetails();
         setTimeout(getDetails,1000)
-    }, [id]);
+    }, [getDetails]);
 
     // if (loading) {
     //     return <div>Loading...</div>;

@@ -1,22 +1,22 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useCallback } from 'react'
 
 const SubTotal = ({items}) => {
   // console.log("items",items)
   const [price,setPrice] = useState(0)
 
-  useEffect(()=>{
-    totalAmount()
-  },[items])
-
-  const totalAmount = () => {
+  const totalAmount = useCallback(() => {
     let price = 0;
     items.map((item) => {
-
       price += item.price.cost;
+      return null;
     });
     // return price;
     setPrice(price)
-  }
+  }, [items])
+
+  useEffect(()=>{
+    totalAmount()
+  },[totalAmount])
   return (
     <div className='sub_item'>
         {/* <h3>SubTotal (1 items): <strong style={{fontWeight:700,color:"#111"}}>$4049.00</strong></h3> */}

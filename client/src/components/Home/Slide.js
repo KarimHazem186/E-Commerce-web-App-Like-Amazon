@@ -3,7 +3,7 @@ import Carousel from 'react-multi-carousel'
 import 'react-multi-carousel/lib/styles.css'
 import { Divider } from '@mui/material';
 import {products} from './productdata'
-import {NavigationType, NavLink, useNavigation} from 'react-router-dom'
+import {NavLink} from 'react-router-dom'
 import './Slide.css'
 const responsive = {
     desktop: {

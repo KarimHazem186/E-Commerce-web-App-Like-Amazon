@@ -1,4 +1,3 @@
-import { Divider } from '@mui/material'
 import React, { useContext } from 'react'
 import { LoginContext } from '../Context/ContextProvider'
 import {ToastContainer, toast} from 'react-toastify'
@@ -6,7 +5,7 @@ import 'react-toastify/dist/ReactToastify.css'
 
 const Option = ({deletedata,get}) => {
   
-  const {account,setAccount} = useContext(LoginContext)
+  const {setAccount} = useContext(LoginContext)
 
   const removedata = async(req,res)=>{
     try {

@@ -1,11 +1,11 @@
 import React, { useContext, useEffect, useState } from 'react'
-import  {Link, NavLink, useNavigate } from 'react-router-dom'
+import  {NavLink, useNavigate } from 'react-router-dom'
 import "./Navbar.css"
 import SearchIcon from '@mui/icons-material/Search';
 import Badge from '@mui/material/Badge';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import Avatar from '@mui/material/Avatar';
-import ContextProvider, { LoginContext } from '../Context/ContextProvider';
+import { LoginContext } from '../Context/ContextProvider';
 import  IconButton  from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import  Drawer  from '@mui/material/Drawer';
@@ -78,7 +78,6 @@ const Navbar = () => {
         setDropen(false)
     }
 
-    
     const logoutuser = async()=> {
         const res2 = await fetch("/logout",{
             method: 'GET',
@@ -88,7 +87,7 @@ const Navbar = () => {
             },
             credentials:"include"
         });
-        const data2 = await res2.json();
+        await res2.json();
         // console.log("valid user",data2)
         if(res2.status !== 201) {
             console.log("Error")
@@ -110,6 +109,7 @@ const Navbar = () => {
 
     useEffect(()=>{
         getdetailsvaliduser()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     },[])
 
     return (

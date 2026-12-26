@@ -6,7 +6,7 @@ import { Divider } from '@mui/material';
 import './RightHeader.css'
 import LogoutIcon from '@mui/icons-material/Logout';
 const RightHeader = ({logclose,logoutuser}) => {
-    const {account,setAccount} = useContext(LoginContext)
+    const {account} = useContext(LoginContext)
     return (
     <>
         <div className="rightheader">
