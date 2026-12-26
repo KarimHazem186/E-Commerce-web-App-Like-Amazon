@@ -13,46 +13,51 @@
       }
     }
   ],
+  "rewrites": [
+    {
+      "source": "/getproducts",
+      "destination": "/api"
+    },
+    {
+      "source": "/getproductsone/:id",
+      "destination": "/api"
+    },
+    {
+      "source": "/register",
+      "destination": "/api"
+    },
+    {
+      "source": "/login",
+      "destination": "/api"
+    },
+    {
+      "source": "/addcart/:id",
+      "destination": "/api"
+    },
+    {
+      "source": "/cartdetails",
+      "destination": "/api"
+    },
+    {
+      "source": "/validuser",
+      "destination": "/api"
+    },
+    {
+      "source": "/remove/:id",
+      "destination": "/api"
+    },
+    {
+      "source": "/logout",
+      "destination": "/api"
+    }
+  ],
   "routes": [
     {
-      "src": "/getproducts",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/getproductsone/(.*)",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/register",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/login",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/addcart/(.*)",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/cartdetails",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/validuser",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/remove/(.*)",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/logout",
-      "dest": "/api/index.js"
+      "handle": "filesystem"
     },
     {
       "src": "/(.*)",
-      "dest": "/client/build/$1"
+      "dest": "/client/build/index.html"
     }
   ]
 }
