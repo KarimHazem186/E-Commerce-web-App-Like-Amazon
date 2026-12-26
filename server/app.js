@@ -20,14 +20,17 @@ const port = process.env.PORT || 8005;
 
 
 // For deployment 
-if(process.env.NOODE_ENV==="production"){
-    app.use(express.static("client/bulid"))
+if(process.env.NODE_ENV==="production"){
+    app.use(express.static("client/build"))
 }
  
+// Only start server if not in Vercel serverless environment
+if (process.env.VERCEL !== '1') {
+    app.listen(port,()=>{
+        console.log(`server is running on port number ${port}`);
+    })
+    DefaultData();
+}
 
-
-app.listen(port,()=>{
-    console.log(`server is running on port number ${port}`);
-})
-
-DefaultData();
+// Export for Vercel serverless
+module.exports = app;

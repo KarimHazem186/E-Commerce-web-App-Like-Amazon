@@ -2,7 +2,7 @@
   "version": 2,
   "builds": [
     {
-      "src": "server/app.js",
+      "src": "api/index.js",
       "use": "@vercel/node"
     },
     {
@@ -15,12 +15,44 @@
   ],
   "routes": [
     {
-      "src": "/(getproducts.*|register|login|addcart/.*|cartdetails|validuser|remove/.*|logout)",
-      "dest": "server/app.js"
+      "src": "/getproducts",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/getproductsone/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/register",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/login",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/addcart/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/cartdetails",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/validuser",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/remove/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/logout",
+      "dest": "/api/index.js"
     },
     {
       "src": "/(.*)",
-      "dest": "client/build/$1"
+      "dest": "/client/build/$1"
     }
   ]
 }
